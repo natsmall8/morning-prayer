@@ -1,0 +1,11 @@
+{
+ "months": [
+  {
+   "title": "The First Commandment",
+   "start": "2026-12-13",
+   "end": "2027-01-31",
+   "his": "2026-12-first-commandment-his.json",
+   "her": "2026-12-first-commandment-her.json"
+  }
+ ]
+}

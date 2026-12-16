@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning Prayer</title>
+<meta name="theme-color" content="#7a1f2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/his-192.png">
+<link rel="apple-touch-icon" href="../icons/his-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<script>window.TRACK="his";</script>
+</head>
+<body>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eee2,#1b1814);--ink:light-dark(#2b241e,#e9e1d3);--soft:light-dark(#6e6257,#b3a796);--panel:light-dark(#ebe3d3,#24201b);--line:light-dark(#cdbfa8,#4a4136);--acc:light-dark(#7a1f2b,#d98a8f);--fs:20px;--serif:"EB Garamond",Garamond,Georgia,serif;--fell:"IM Fell English SC","EB Garamond",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.orn{text-align:center;color:var(--acc);font-size:22px;line-height:1;margin:0;opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:18px 0 8px;text-align:center}
+.top{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.nav button{background:transparent;border:1px solid var(--line);border-radius:2px;min-width:44px;height:44px;padding:0 12px;font:17px var(--fell);letter-spacing:.03em}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tp{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:18px 0 16px}
+.mt{font:18px/1.2 var(--fell);letter-spacing:.12em;margin:0 0 4px}
+.date{margin:0;font:italic 16px var(--serif);color:var(--soft)}
+h1{font:400 clamp(34px,9vw,50px)/1.08 "IM Fell English","EB Garamond",Georgia,serif;margin:14px 0 8px;color:var(--ink)}
+.sub{font:italic 16px var(--serif);color:var(--soft);margin:6px 0 0}
+.dots{display:grid;grid-template-columns:repeat(7,28px);gap:7px;justify-content:center;margin-top:20px}
+.dots button{width:28px;height:28px;border-radius:0;border:1px solid var(--line);background:transparent;padding:0;font-size:0}
+.dots button.done{background:var(--ink);border-color:var(--ink);opacity:.55}
+.dots button.sy{border-radius:50%}
+.dots button.cur{outline:2px solid var(--acc);outline-offset:2px}
+.dots button.today{border:2px solid var(--acc)}
+.status{font:italic 14px var(--serif);color:var(--soft);margin-top:10px;min-height:1em}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="nav"><button id="prev" aria-label="Previous day">‹</button><button id="today">Today</button><button id="next" aria-label="Next day">›</button><button id="jbtn">Journal</button></div></div>
+    <div class="tp">
+      <p class="mt" id="mtitle">Morning Prayer</p>
+      <p class="date" id="date">Loading…</p>
+      <h1 id="theme"></h1>
+      <p class="orn">❧</p>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="dots" id="dots" aria-label="Days of the month"></div>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+
+<style>
+main{padding:0 0 60px}
+section{padding:22px 0 26px}
+section+section::before,#jv::before{content:"❦";display:block;text-align:center;color:var(--acc);font-size:20px;opacity:.75;margin:-6px 0 22px}
+.lab{font:24px/1.2 var(--fell);letter-spacing:.05em;color:var(--acc);margin:0 0 4px;text-align:center}
+.ref{font:italic 16px/1.4 var(--serif);color:var(--soft);margin:0 0 14px;text-align:center}
+.text{font:var(--fs)/1.6 var(--serif);margin:0;text-align:justify;hyphens:auto}
+.text p{margin:0 0 .8em}
+.dc>p:first-child::first-letter{font:400 3.3em/.82 "IM Fell English",Georgia,serif;float:left;margin:.06em .08em 0 0;color:var(--acc)}
+.ps{font:var(--fs)/1.6 var(--serif)}
+.ps p{margin:0 0 .45em}
+.ps sup{font:600 12px var(--serif);color:var(--acc);margin-right:4px}
+details summary{list-style:none;cursor:pointer;display:block;min-height:44px;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"show";position:absolute;right:0;top:4px;font:italic 15px var(--serif);color:var(--acc)}
+details[open] summary::after{content:"hide"}
+.ctx{border-left:2px solid var(--acc);padding:2px 0 2px 14px;margin-top:16px;font:italic 16px/1.5 var(--serif);color:var(--soft)}
+.ctx b{font:17px var(--fell);font-style:normal;color:var(--ink);letter-spacing:.02em}
+.syn{border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:20px 18px;margin:4px}
+.syn h3{font:24px/1.2 var(--fell);letter-spacing:.05em;color:var(--acc);font-weight:400;margin:0 0 12px;text-align:center}
+.syn p,.syn li{font:calc(var(--fs) - 1px)/1.55 var(--serif)}
+.syn ul,.syn ol{padding-left:1.2em;margin:.4em 0 .8em}
+.syn li{margin-bottom:.45em}
+.syn strong{font-weight:600;font-style:italic}
+.q{font:italic calc(var(--fs) + 2px)/1.45 var(--serif);margin:0;text-align:center}
+textarea{width:100%;min-height:220px;border:1px solid var(--line);border-radius:0;padding:6px 14px;font:18px/32px var(--serif);background:var(--panel) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px) 0 6px;background-attachment:local;color:var(--ink);resize:vertical}
+.saved{font:italic 14px var(--serif);color:var(--soft);margin-top:6px;min-height:1.2em;text-align:center}
+.tools{display:flex;gap:8px;align-items:center;justify-content:center;padding-top:20px;font:italic 15px var(--serif);color:var(--soft)}
+.tools button{border:1px solid var(--line);background:transparent;border-radius:0;min-width:44px;height:44px;font:17px var(--fell)}
+.fin{text-align:center;font:22px var(--fell);letter-spacing:.2em;color:var(--soft);padding-top:18px}
+.empty{padding:40px 0;color:var(--soft);font-style:italic;text-align:center}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<style>
+#jv{display:none;padding-bottom:60px}
+#jv.on{display:block}
+#jv h2{font:400 34px/1.1 "IM Fell English",serif;margin:6px 0 4px;text-align:center}
+#jnote{text-align:center}
+.je{padding:16px 0;border-bottom:1px solid var(--line)}
+.je button{background:none;border:0;padding:0;text-align:left;width:100%}
+.je .d{font:italic 15px var(--serif);color:var(--acc)}
+.je .t{font:20px var(--fell);letter-spacing:.03em;margin:2px 0 6px}
+.je .x{font:17px/1.5 var(--serif);color:var(--soft);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<div class="wrap" id="jv"><h2>Journal</h2><p class="ref" id="jnote">Saved on this phone. Use Export now and then to keep a backup file.</p>
+<div class="tools" style="padding-top:4px"><button id="jexp" style="padding:0 14px">Export</button><label class="filebtn"><input type="file" id="jimp" accept="application/json,.json" hidden>Import</label></div><p class="saved" id="jmsg"></p><div id="jlist"></div></div>
+<style>
+.filebtn{display:inline-flex;align-items:center;border:1px solid var(--line);min-height:44px;padding:0 14px;font:17px var(--fell);cursor:pointer}
+#gate{display:none;position:fixed;inset:0;background:var(--bg);z-index:9;padding:60px 24px;text-align:center}
+#gate.on{display:block}
+#gate h2{font:400 34px/1.1 "IM Fell English",serif;margin:0 0 10px}
+#gate input{width:100%;max-width:340px;font:18px var(--serif);padding:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:14px 0}
+#gate button{border:1px solid var(--ink);background:var(--ink);color:var(--bg);min-height:44px;padding:0 22px;font:18px var(--fell)}
+</style>
+<div id="gate"><h2>Morning Prayer</h2><p class="ref">Enter the passphrase Paul gave you. You only need to do this once on this phone.</p><form id="gf"><input id="gp" type="password" autocomplete="current-password" aria-label="Passphrase"><br><button>Open</button></form><p class="saved" id="gmsg"></p></div>
+
+
+<script src="../app.js"></script>
+</body>
+</html>
